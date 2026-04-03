@@ -1,0 +1,601 @@
+
+
+/*
+
+
+Here are **commonly asked Java Stream API interview program questions**, structured from **basic → intermediate → advanced**, with concise explanations and sample code patterns.
+
+---
+
+# 🔹 1. Basic Stream Questions
+
+### ✅ 1. Find even numbers from a list
+
+```java
+List<Integer> list = Arrays.asList(1,2,3,4,5,6);
+
+List<Integer> evens = list.stream()
+    .filter(n -> n % 2 == 0)
+    .collect(Collectors.toList());
+```
+
+---
+
+### ✅ 2. Find numbers greater than a given value
+
+```java
+list.stream()
+    .filter(n -> n > 3)
+    .forEach(System.out::println);
+```
+
+---
+
+### ✅ 3. Convert list of strings to uppercase
+
+```java
+List<String> names = Arrays.asList("john", "doe");
+
+List<String> upper = names.stream()
+    .map(String::toUpperCase)
+    .collect(Collectors.toList());
+```
+
+---
+
+### ✅ 4. Count elements in a list
+
+```java
+long count = list.stream().count();
+```
+
+---
+
+# 🔹 2. Intermediate Stream Questions
+
+### ✅ 5. Find first element
+
+```java
+Optional<Integer> first = list.stream().findFirst();
+```
+
+---
+
+### ✅ 6. Remove duplicates
+
+```java
+List<Integer> unique = list.stream()
+    .distinct()
+    .collect(Collectors.toList());
+```
+
+---
+
+### ✅ 7. Sort a list
+
+```java
+List<Integer> sorted = list.stream()
+    .sorted()
+    .collect(Collectors.toList());
+```
+
+---
+
+### ✅ 8. Find max and min
+
+```java
+int max = list.stream().max(Integer::compare).get();
+int min = list.stream().min(Integer::compare).get();
+```
+
+---
+
+### ✅ 9. Sum of all elements
+
+```java
+int sum = list.stream()
+    .mapToInt(Integer::intValue)
+    .sum();
+```
+
+---
+
+### ✅ 10. Check if any/all match condition
+
+```java
+boolean anyEven = list.stream().anyMatch(n -> n % 2 == 0);
+boolean allEven = list.stream().allMatch(n -> n % 2 == 0);
+```
+
+---
+
+# 🔹 3. Advanced Stream Questions
+
+### ✅ 11. Group elements by property
+
+```java
+Map<String, List<Employee>> map =
+    employees.stream()
+        .collect(Collectors.groupingBy(Employee::getDepartment));
+```
+
+---
+
+### ✅ 12. Count occurrences of elements
+
+```java
+Map<Integer, Long> freq =
+    list.stream()
+        .collect(Collectors.groupingBy(
+            Function.identity(),
+            Collectors.counting()
+        ));
+```
+
+---
+
+### ✅ 13. Find duplicate elements
+
+```java
+Set<Integer> seen = new HashSet<>();
+
+List<Integer> duplicates = list.stream()
+    .filter(n -> !seen.add(n))
+    .collect(Collectors.toList());
+```
+
+---
+
+### ✅ 14. Flatten nested lists (flatMap)
+
+```java
+List<List<Integer>> nested = Arrays.asList(
+    Arrays.asList(1,2),
+    Arrays.asList(3,4)
+);
+
+List<Integer> flat = nested.stream()
+    .flatMap(Collection::stream)
+    .collect(Collectors.toList());
+```
+
+---
+
+### ✅ 15. Find second highest number
+
+```java
+int secondHighest = list.stream()
+    .distinct()
+    .sorted(Comparator.reverseOrder())
+    .skip(1)
+    .findFirst()
+    .get();
+```
+
+---
+
+### ✅ 16. Find longest string
+
+```java
+String longest = names.stream()
+    .max(Comparator.comparingInt(String::length))
+    .get();
+```
+
+---
+
+# 🔹 4. Real-Time Scenario Questions
+
+### ✅ 17. Filter employees with salary > 50K
+
+```java
+employees.stream()
+    .filter(e -> e.getSalary() > 50000)
+    .collect(Collectors.toList());
+```
+
+---
+
+### ✅ 18. Get names of employees
+
+```java
+List<String> namesList = employees.stream()
+    .map(Employee::getName)
+    .collect(Collectors.toList());
+```
+
+---
+
+### ✅ 19. Average salary
+
+```java
+double avg = employees.stream()
+    .collect(Collectors.averagingDouble(Employee::getSalary));
+```
+
+---
+
+### ✅ 20. Partition employees by condition
+
+```java
+Map<Boolean, List<Employee>> partition =
+    employees.stream()
+        .collect(Collectors.partitioningBy(
+            e -> e.getSalary() > 50000
+        ));
+```
+
+---
+
+# 🔹 5. Tricky / Frequently Asked
+
+### ✅ 21. Find first non-repeated character
+
+```java
+String str = "stress";
+
+Character result = str.chars()
+    .mapToObj(c -> (char) c)
+    .collect(Collectors.groupingBy(
+        Function.identity(),
+        LinkedHashMap::new,
+        Collectors.counting()
+    ))
+    .entrySet().stream()
+    .filter(e -> e.getValue() == 1)
+    .map(Map.Entry::getKey)
+    .findFirst()
+    .get();
+```
+
+---
+
+### ✅ 22. Reverse a string using streams
+
+```java
+String reversed = new StringBuilder(str)
+    .reverse()
+    .toString();
+```
+
+*(Streams solution exists but StringBuilder is preferred in interviews)*
+
+---
+
+### ✅ 23. Merge two lists
+
+```java
+List<Integer> merged =
+    Stream.concat(list1.stream(), list2.stream())
+        .collect(Collectors.toList());
+```
+
+---
+
+# 🔹 Key Concepts Interviewers Test
+
+Make sure you understand:
+
+* **map vs flatMap**
+* **filter vs map**
+* **intermediate vs terminal operations**
+* **lazy evaluation**
+* **parallel streams**
+* **Collectors (groupingBy, partitioningBy, joining)**
+* **Optional handling**
+
+---
+
+# 🔹 Pro Tip (Very Important)
+
+In interviews, don’t just write code — explain:
+
+* Time complexity
+* Why Stream is used vs loop
+* Readability & immutability benefits
+* When NOT to use streams (e.g., complex debugging, performance-critical loops)
+
+---
+
+If you want, I can also give:
+✅ 50+ advanced Stream coding problems
+✅ Real interview questions from companies
+✅ Hands-on mini project using Streams
+
+Just tell me 👍
+
+Below is a **curated set of 50+ advanced Java Stream coding problems**, followed by **real interview-style questions asked in companies**. These are designed to test deep understanding of **Streams, Collectors, functional programming, and performance trade-offs**.
+
+---
+
+# 🔷 50+ Advanced Java Stream Coding Problems
+
+## 🔹 A. Data Transformation & Aggregation
+
+1. Convert `List<Employee>` → `Map<Dept, List<Employee>>`
+2. Convert `List<Employee>` → `Map<Dept, AvgSalary>`
+3. Find total salary per department
+4. Find highest paid employee in each department
+5. Convert list to comma-separated string
+6. Join strings with delimiter using `Collectors.joining`
+7. Find average of numbers using streams
+8. Find summary statistics (min, max, avg, sum)
+9. Convert `List<String>` → `Map<String, Integer>` (word length)
+10. Group strings by length
+
+---
+
+## 🔹 B. Filtering & Matching
+
+11. Find all prime numbers in a list
+12. Find numbers starting with digit “1”
+13. Filter employees hired after 2020
+14. Check if all employees earn > 30K
+15. Check if any employee is from IT department
+16. Remove null/empty strings
+17. Find elements matching multiple conditions
+18. Filter distinct elements by property (custom distinct)
+19. Find employees with duplicate names
+20. Validate list contains only unique elements
+
+---
+
+## 🔹 C. Sorting & Ranking
+
+21. Sort employees by salary descending
+22. Sort by multiple fields (salary + name)
+23. Find top 3 highest salaries
+24. Find nth highest salary
+25. Find second smallest number
+26. Sort strings by length
+27. Sort map by values
+28. Sort list of objects using Comparator + Streams
+29. Custom sorting (e.g., even first, then odd)
+30. Reverse sorting using streams
+
+---
+
+## 🔹 D. Mapping & Flattening
+
+31. Convert `List<List<Integer>>` → flat list
+32. Extract all unique skills from employees
+33. Convert list of objects → list of fields
+34. Map integers → squares
+35. Convert words → characters using `flatMap`
+36. Flatten nested objects (orders → items)
+37. Map with index (advanced use case)
+38. Convert list → array using streams
+39. Transform JSON-like structures (nested maps)
+40. Convert stream to different collection types
+
+---
+
+## 🔹 E. Reduction Operations
+
+41. Find product of all numbers
+42. Concatenate strings using `reduce`
+43. Find max using `reduce`
+44. Implement custom sum using reduce
+45. Count elements manually using reduce
+46. Find longest string using reduce
+47. Merge multiple maps using streams
+48. Reduce list into a single object
+49. Build custom collector
+50. Aggregate values into complex object
+
+---
+
+## 🔹 F. Duplicate & Frequency Problems
+
+51. Count frequency of each element
+52. Find duplicate elements
+53. Find first duplicate
+54. Find non-repeated elements
+55. Find most frequent element
+56. Find least frequent element
+57. Count characters in string
+58. Find first non-repeating character
+59. Group anagrams
+60. Detect duplicates in objects (based on field)
+
+---
+
+## 🔹 G. Advanced / Real-world Scenarios
+
+61. Partition employees by salary range
+62. Find department with highest avg salary
+63. Find employees grouped by city and department (nested grouping)
+64. Merge two lists and remove duplicates
+65. Stream over files (lines processing)
+66. Parallel stream performance comparison
+67. Handle exceptions inside streams
+68. Process large dataset with memory efficiency
+69. Implement pagination using streams (`skip`, `limit`)
+70. Batch processing using streams
+
+---
+
+# 🔷 Real Interview Questions (Company-Level)
+
+These are commonly asked in companies like **Amazon, Google, Microsoft, Infosys, TCS, Accenture, Walmart, etc.**
+
+---
+
+## 🔹 1. Amazon / Walmart
+
+### Q1: Find top K frequent elements
+
+```java
+Map<Integer, Long> freq = list.stream()
+    .collect(Collectors.groupingBy(
+        Function.identity(),
+        Collectors.counting()
+    ));
+
+freq.entrySet().stream()
+    .sorted(Map.Entry.<Integer, Long>comparingByValue().reversed())
+    .limit(k)
+    .forEach(System.out::println);
+```
+
+---
+
+### Q2: Group anagrams
+
+```java
+Map<String, List<String>> anagrams =
+    words.stream()
+        .collect(Collectors.groupingBy(word -> {
+            char[] chars = word.toCharArray();
+            Arrays.sort(chars);
+            return new String(chars);
+        }));
+```
+
+---
+
+## 🔹 2. Microsoft
+
+### Q3: Find employees with second highest salary
+
+```java
+employees.stream()
+    .map(Employee::getSalary)
+    .distinct()
+    .sorted(Comparator.reverseOrder())
+    .skip(1)
+    .findFirst();
+```
+
+---
+
+### Q4: Find first non-repeating character
+
+(Already shown earlier – very frequently asked)
+
+---
+
+## 🔹 3. Google
+
+### Q5: Flatten deeply nested collections
+
+```java
+nestedList.stream()
+    .flatMap(List::stream)
+    .flatMap(List::stream)
+    .collect(Collectors.toList());
+```
+
+---
+
+### Q6: Implement custom collector
+
+```java
+Collector<Integer, ?, List<Integer>> custom =
+    Collector.of(
+        ArrayList::new,
+        List::add,
+        (l1, l2) -> { l1.addAll(l2); return l1; }
+    );
+```
+
+---
+
+## 🔹 4. Accenture / Infosys
+
+### Q7: Count occurrences of each character
+
+```java
+str.chars()
+    .mapToObj(c -> (char) c)
+    .collect(Collectors.groupingBy(
+        Function.identity(),
+        Collectors.counting()
+    ));
+```
+
+---
+
+### Q8: Remove duplicates from list
+
+```java
+list.stream().distinct().collect(Collectors.toList());
+```
+
+---
+
+## 🔹 5. TCS / Cognizant
+
+### Q9: Find even numbers and square them
+
+```java
+list.stream()
+    .filter(n -> n % 2 == 0)
+    .map(n -> n * n)
+    .collect(Collectors.toList());
+```
+
+---
+
+### Q10: Find max and min in single pass
+
+```java
+IntSummaryStatistics stats =
+    list.stream().mapToInt(Integer::intValue).summaryStatistics();
+```
+
+---
+
+# 🔷 What Interviewers Actually Evaluate
+
+When you solve these, they’re checking:
+
+### ✔ Conceptual Depth
+
+* Stream pipeline design
+* Lazy evaluation
+* Stateless vs stateful operations
+
+### ✔ API Mastery
+
+* `Collectors.groupingBy`
+* `partitioningBy`
+* `mapping`, `reducing`
+* `flatMap`
+
+### ✔ Problem Solving
+
+* Can you translate logic → functional style?
+* Can you optimize (avoid multiple traversals)?
+
+### ✔ Performance Awareness
+
+* When to use **parallelStream**
+* Avoiding unnecessary boxing/unboxing
+* Memory vs readability trade-offs
+
+---
+
+# 🔷 High-Impact Preparation Strategy
+
+Focus heavily on:
+
+* **Top 20 patterns** (grouping, sorting, filtering, mapping)
+* Practice **Employee-based problems** (very common)
+* Learn **custom collectors + reduce**
+* Understand **flatMap deeply** (frequent eliminator)
+
+---
+
+If you want, next I can give:
+👉 **Top 20 must-practice Stream problems with full solutions**
+👉 **Employee-based real-time dataset problems (very important for interviews)**
+👉 **Kafka + Streams + Microservices interview integration questions**
+
+Just tell me 👍
+
+
+
+
+
+    */
