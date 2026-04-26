@@ -1,4 +1,4 @@
-public class EmployeeAudit {
+final public class EmployeeAudit {
 
     private final Integer id;
     private final String name;
